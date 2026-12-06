@@ -5,6 +5,12 @@ const message = document.querySelector('#message');
 booking.addEventListener('submit', (event) => {
     event.preventDefault();
 
+    if (!booking.checkValidity()) {
+        message.textContent = 'Please complete all required fields before submitting.';
+        booking.reportValidity();
+        return;
+    }
+
     message.textContent = 'Nothing was sent and nothing was booked: this page cannot take bookings yet.';
 });
 
